@@ -1,0 +1,243 @@
+.discover-page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.intent-filters-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.filters-carousel-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.filters-carousel {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: max-content;
+}
+
+.filter-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.filter-pill-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.filter-pill-btn.active {
+  background: rgba(79, 70, 229, 0.1);
+  border-color: rgba(79, 70, 229, 0.2);
+  color: var(--accent);
+}
+
+.pill-icon {
+  color: currentColor;
+}
+
+.discovery-control-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 16px;
+  background: var(--bg-secondary);
+}
+
+.control-bar-left,
+.control-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.control-dropdown-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 999px;
+  background: var(--bg-primary);
+  min-width: 120px;
+}
+
+.control-icon {
+  color: var(--text-muted);
+}
+
+.control-select {
+  appearance: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding-right: 18px;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-muted);
+}
+
+.sort-dropdown {
+  min-width: 170px;
+}
+
+.layout-toggle-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-layout-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  background: var(--bg-primary);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.toggle-layout-btn.active {
+  background: rgba(79, 70, 229, 0.1);
+  color: var(--accent);
+  border-color: rgba(79, 70, 229, 0.2);
+}
+
+.setups-feed-layout {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.setups-feed-layout.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.no-setups-found-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 24px;
+  text-align: center;
+  border-radius: 18px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: var(--bg-secondary);
+}
+
+.no-setups-found-prompt h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.no-setups-found-prompt p {
+  color: var(--text-muted);
+}
+
+.load-more-section {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 220px;
+  height: 48px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.spinner-icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1400px) {
+  .setups-feed-layout {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .setups-feed-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .discovery-control-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .control-bar-left,
+  .control-bar-right {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .setups-feed-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .control-dropdown-wrapper {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
